@@ -26,7 +26,7 @@ export default function Feed() {
 
   const getPosts = async () => {
     try {
-      const res = await API.get("/api/post/feed");
+      const res = await API.get("/post/feed");
       setPosts(res.data);
     } catch (err) {
       setError("Couldn't load the feed. Try refreshing.");
@@ -45,7 +45,7 @@ export default function Feed() {
 
     setLoading(true);
     try {
-      await API.post("/api/post/create", { text, image });
+      await API.post("/post/create", { text, image ,user});
       setText("");
       setImage("");
       getPosts();
@@ -59,7 +59,7 @@ export default function Feed() {
   
   const likePost = async (id) => {
     try {
-      await API.put(`/api/post/likes/${id}`);
+      await API.put(`/post/likes/${id}`,{user});
       getPosts();
     } catch (err) {
       if (!handleAuthError(err)) alert("Couldn't update like");
@@ -71,7 +71,7 @@ export default function Feed() {
     if (!text) return;
 
     try {
-      await API.put(`/api/post/comment/${id}`, { text });
+      await API.put(`/post/comment/${id}`, { text ,user});
       setComment({ ...comment, [id]: "" });
       getPosts();
     } catch (err) {

@@ -1,28 +1,3 @@
-// import { useState } from "react";
-// import API from "../api/axios.js";
-// import { useNavigate } from "react-router-dom";
-
-// export default function Login(){
-//     const [email,setEmail]=useState("");
-//     const [password,setPassword]=useState("");
-//     const navigate=useNavigate();
-
-//     const handleLogin=async()=>{
-//         const res=await API.post("http://localhost:8080/api/auth/login",{email,password});
-
-//         localStorage.setItem("user",email);
-//         navigate("/feed");
-//     };
-
-//     return (
-//         <div>
-//             <h2>Login</h2>
-//             <input placeholder="email" onChange={(e)=>setEmail(e.target.value)}/>
-//             <input type="password" onChange={(e)=>setPassword(e.target.value)}/>
-//             <button onClick={handleLogin}>Login</button>
-//         </div>
-//     )
-// }
 import { useState } from "react";
 import API from "../api/axios.js";
 import { useNavigate } from "react-router-dom";
@@ -45,7 +20,7 @@ export default function Login() {
 
     setLoading(true);
     try {
-      const res = await API.post("http://localhost:8080/api/auth/login", {
+      const res = await API.post("/auth/login", {
         email,
         password,
       });
