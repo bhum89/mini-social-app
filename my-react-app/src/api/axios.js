@@ -1,7 +1,10 @@
 import axios from "axios";
 const API=axios.create({
-    baseURL:"http://localhost:8080",
-}
-);
+    
+    
+  baseURL: import.meta.env.VITE_API_URL || "https://mini-social-backend-9xoi.onrender.com/api",
+});
+
+
 
 export default API;
