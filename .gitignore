@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+my-react-app/node_modules/
+
+# Environment variables
+.env
+backend/.env
+my-react-app/.env
+.env.local
+.env.production
+
+# Build output
+my-react-app/dist/
+my-react-app/build/
+
+# OS / editor
+.DS_Store
+*.log
